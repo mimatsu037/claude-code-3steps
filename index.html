@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta content="#fff8f3" name="theme-color">
+
+<title>リール作りが進む Claude Codeの裏ワザ3つ｜みな</title>
+<link href="style.css" rel="stylesheet">
+<style>
+/* Keep the original brushstroke signature and place the live title directly on the scene. */
+.restored-panel{text-align:center}
+.restored-panel>p,.honest-restored p{line-height:1.75;margin:12px 0}
+.restored-box{padding:14px;margin:16px 0;border:1px solid #e5c8b9;border-radius:14px;background:#fff8f2;color:#493e3c}
+.restored-box p+p{margin-top:9px}
+.legacy-types{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.legacy-types article{text-align:left;margin-block:8px}
+.legacy-types article:nth-child(2){background:#fcece4}
+.legacy-types ul{padding-left:1.25em;margin:8px 0;font-size:.95rem}
+.legacy-types li+li{margin-top:6px}
+.legacy-rates{margin:8px 0;display:grid;gap:8px}
+.legacy-rates>div{border-radius:8px;background:white;padding:7px}
+.legacy-rates dt{font-weight:750}
+.legacy-rates dd{margin:0;color:#874236;font-weight:900}
+.benefit-list.legacy-chapters li{padding-left:0}
+.benefit-list.legacy-chapters li::before{content:none}
+.honest-restored{background:#493e3c;color:#fff4eb}
+.honest-restored h2{text-align:center}
+.honest-questions{padding:12px 16px;background:#5f4f49;border-radius:12px;list-style:none}
+.honest-questions li+li{margin-top:6px}
+.final-line-button{display:grid;gap:2px;max-width:30rem;margin:18px auto 0;padding:12px;color:#fff;background:#13713f;border-radius:14px;text-decoration:none}
+.final-line-button span{font-size:.82rem}
+.final-offer{padding-bottom:4rem}
+@media(max-width:480px){.legacy-types{grid-template-columns:1fr;gap:0}}
+
+/* Match the reference offer's measured type scale; keep higher text contrast. */
+.benefits.restored-panel .book-kicker,.benefits.restored-panel .book-invite{font-size:.625rem;line-height:1.5}
+.benefits.restored-panel .book-kicker{font-weight:700}
+.benefits.restored-panel h2{font-size:1.125rem;font-weight:800;line-height:1.375}
+.benefits.restored-panel .legacy-chapters h3,.benefits.restored-panel .legacy-chapters li,.benefits.restored-panel .after h3{font-size:.75rem;font-weight:700;line-height:1.5}
+.benefits.restored-panel .book-summary{font-size:.6875rem;line-height:1.625}
+.benefits.restored-panel .after p,.benefits.restored-panel .note{font-size:.625rem;line-height:1.625}
+.benefits.restored-panel .book-support-tag,.final-line-button span{font-size:.5625rem;line-height:1.5}
+.benefits.restored-panel .book-support-tag,.final-line-button strong{font-weight:800}
+.final-line-button strong{font-size:.75rem;line-height:1.5}
+.benefits.restored-panel .book-invite,.benefits.restored-panel .book-summary,.benefits.restored-panel .after p,.benefits.restored-panel .note{color:#5c4941}
+.aid-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;padding:0!important;margin:9px 0;color:#703f35}
+.aid-flow li{display:grid;justify-items:center;align-content:start;gap:4px;position:relative;text-align:center;padding:7px 3px;border-radius:9px;background:#f9e8da;font-size:.8rem;font-weight:700;line-height:1.25}
+.aid-flow li+li{margin-top:0}
+.aid-flow li+li::before{content:"›";position:absolute;top:50%;left:-6px;transform:translateY(-50%);font-weight:900;color:#925248}
+.legacy-types article:nth-child(2) .aid-flow li{background:#f4ded4}
+.aid-flow svg,.legacy-chapters svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.honest-flow li{background:#fff0e2}
+.benefit-list.legacy-chapters li{display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;align-items:center;padding:5px 2px}
+.legacy-chapters svg{color:#864234;background:#f8e7db;border-radius:8px;padding:3px;width:24px;height:24px}
+@media(min-width:481px) and (max-width:565px){.aid-flow li{font-size:.75rem}}
+.opus-panel h2{line-height:1.45}.opus-panel>p{margin:.8rem 0}.opus-list{display:grid;gap:.6rem;text-align:left;list-style:none;padding:0}.opus-list li{background:#fff6ef;border:1px solid #efd8cc;padding:.65em .8em;border-radius:10px}.opus-list li::before{content:"✓";color:#a4473f;font-weight:900;margin-right:.5em}.opus-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;list-style:none;margin:1rem 0}.opus-flow li{text-align:center;background:#f9e8da;border-radius:11px;color:#703f35;padding:.6em .32em;line-height:1.35;font-size:.78rem;font-weight:700}.opus-flow b{display:block;letter-spacing:.08em;color:#a4473f;margin-bottom:.35em}.opus-types article h3{margin-bottom:.5em}.opus-types strong{display:block;margin-top:.5em;color:#8d4537;font-size:.9rem}.opus-stack{display:grid;gap:13px;margin-top:1rem}.opus-card{display:grid;grid-template-columns:2.4rem 1fr;gap:.7rem;border:1px solid #eed7cc;border-radius:14px;background:#fff9f4;padding:.9rem;color:#493e3c}.opus-card h3,.opus-facts h3{font-size:1rem;color:#834437;line-height:1.4}.opus-card p+ p{margin-top:.5em}.opus-number{align-self:start;background:#a4473f;color:#fff;width:2.2rem;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:.8rem;letter-spacing:.08em;font-weight:900}.opus-facts>a,.opus-facts p a{text-decoration:underline}.opus-note{color:#7a493e;font-size:.9em}.opus-copy{margin-top:1rem;border:1px solid #e8c9bb;border-radius:14px;padding:.9rem;background:#fffaf6}.opus-copy pre{white-space:pre-wrap;font:inherit;font-size:.91rem;line-height:1.62;background:#faece3;border-radius:9px;padding:.8rem;margin:.5rem 0}.opus-button{border:0;border-radius:8px;background:#a4473f;color:#fff;font-weight:800;padding:.52rem .92rem}.opus-panel fieldset label{display:flex;gap:.55rem;align-items:baseline;line-height:1.45}.opus-panel fieldset input{flex:none}.opus-panel details summary{color:inherit}.opus-panel a{text-underline-offset:.2em}
+
+.guide-graphic{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);gap:.65rem;margin:1.1rem 0}
+.guide-graphic li{font-size:.875rem;padding:.65rem .16rem;min-width:0;overflow-wrap:anywhere}
+.guide-graphic li+li::before{left:-.64rem}
+.guide-graphic svg{width:30px;height:30px}
+.visual-step p{font-size:1rem;line-height:1.7;margin:.65rem 0}
+.visual-step h2{line-height:1.35;margin:.2rem 0 .65rem}
+.visual-step h3{font-size:1.03rem;line-height:1.45;margin:0 0 .55rem}
+.guide-box{padding:1rem;margin:.85rem 0;border:1px solid #e5c8b9;border-radius:14px;background:#fff7f1}
+.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.rule-grid>div{background:#fff;border-radius:10px;padding:.65rem;border:1px solid #edded4}
+.rule-grid b{color:#814235;line-height:1.4;font-size:.96rem;display:block}
+.rule-grid p{margin:.28rem 0 0;font-size:.89rem;line-height:1.55}
+.ratio-demo{display:flex;align-items:center;justify-content:center;gap:.8rem;text-align:center;color:#793e32;font-weight:700}
+.ratio-demo span:not([aria-hidden]){background:#f0d7c9;display:grid;place-content:center;border-radius:.55rem;padding:.3rem .55rem}
+.wide-demo{width:46%;aspect-ratio:16/9}.tall-demo{width:min(31%,80px);aspect-ratio:9/16}.ratio-demo b{display:block;font-size:1.2rem}
+.ypp{text-align:center}.ypp>b,.ypp>span{display:block;margin-bottom:.45rem}
+.tool-cta{display:flex;width:fit-content;min-height:48px;align-items:center;justify-content:center;margin:.85rem auto .2rem;padding:.7rem 1.25rem;border-radius:12px;background:#873e35;color:#fff;font-weight:800;text-decoration:none;text-align:center;box-shadow:0 3px 0 #683029}
+.tool-cta:focus-visible{outline:3px solid #301d18;outline-offset:3px}
+.faq-guide details{border:1px solid #e5c8b9;border-radius:11px;padding:.65rem .8rem;margin:.65rem 0;background:#fff9f5}
+.faq-guide summary{font-weight:750;font-size:1rem;cursor:pointer}
+@media(max-width:390px){.guide-graphic{gap:.45rem}.guide-graphic li+li::before{left:-.44rem}.guide-graphic li{font-size:.8rem}.guide-graphic svg{width:24px;height:24px}}
+/* Mobile editorial measure and illustrated explanations. */
+.rules-stack{display:grid;gap:.7rem}
+.rule-card{background:#fff;border:1px solid #eddbd0;border-radius:12px;padding:.7rem .8rem}
+.rule-card h4{display:flex;align-items:center;gap:.55rem;margin:0;font-size:1.02rem;color:#793c31}
+.rule-card svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex:none}
+.rule-card:nth-child(3){background:#fff5f3}.rule-card ul{margin:.4rem 0 .2rem;padding-left:1.25rem}
+.rule-card li{font-size:.91rem;line-height:1.55;margin-block:.27rem}
+.remove-rule{margin:.65rem 0 0;padding:.5rem .65rem;background:#f6e6df;border-radius:10px}.remove-rule p{font-size:.91rem;margin:0}
+.fork-chart{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.fork-chart article{background:#fff;border-radius:10px;padding:.6rem;border:1px solid #eddbd0}
+.fork-chart b,.fork-chart strong{display:block;color:#793c31;line-height:1.35}
+.fork-chart b{font-size:.88rem}.fork-chart strong{font-size:.88rem;margin:.4rem 0;border-bottom:1px solid #e7d4c7;padding-bottom:.35rem}
+.fork-chart p,.visual-step p.under-diagram{font-size:.875rem;line-height:1.58}
+.review-diagram{margin-inline:0}.review-diagram figcaption{font-weight:750;color:#793c31;margin-bottom:.65rem}
+.review-map{display:grid;grid-template-columns:minmax(58px,23%) 1fr;gap:.5rem;align-items:center}
+.screen-demo{aspect-ratio:9/16;padding:5px;border:2px solid #9c5d4b;border-radius:12px;background:#f5e0d6}
+.screen-demo svg{width:100%;height:100%;fill:none;stroke:#9c5d4b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.review-map ol{margin:0;padding:0;list-style:none;display:grid;gap:.4rem;counter-reset:fig}
+.review-map li{position:relative;padding-left:1.4rem;counter-increment:fig;font-size:.88rem;line-height:1.52}
+.review-map li::before{content:counter(fig);position:absolute;left:0;top:.13rem;border-radius:50%;width:1rem;height:1rem;text-align:center;font-size:.67rem;font-weight:800;background:#985848;color:#fff}
+.review-map b,.review-map span{display:block}.review-map b{color:#793c31}
+.jp-unit{display:inline-block;max-width:100%;white-space:nowrap;vertical-align:baseline}
+@media(max-width:420px){.visual-step,.holo-example{padding-inline:.75rem}.guide-graphic li{overflow-wrap:normal}.fork-chart article{padding:.5rem .4rem}}
+@supports (word-break:auto-phrase){h2,h3,h4,summary,p,li{word-break:auto-phrase}}
+
+.soft-line{display:inline-block;white-space:nowrap}
+.edited-worries li p{min-width:0}
+@media(max-width:410px){.edited-worries li p{font-size:.91rem}.edited-worries>p{font-size:.86rem}}
+@media(max-width:340px){.soft-line{white-space:normal;word-break:normal}}
+.guide-illustration{margin:.9rem 0;background:#fbede3;border:1px solid #e9d3c7;border-radius:15px;padding:.85rem .65rem;text-align:center;color:#623d32}
+.guide-illustration figcaption{font-weight:800;font-size:1rem;margin-bottom:.5rem}
+.art-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;list-style:none;padding:0;margin:0}
+.art-steps li{display:grid;justify-items:center;align-content:start;line-height:1.35;min-width:0}
+.art-steps .mini-art{width:100%;max-width:101px;height:auto;display:block}
+.art-steps b{font-size:.8rem;line-height:1.25;color:#4d2f26}
+.art-steps small{margin-top:.25em;font-size:.72rem;color:#624539}
+.ratio-picture>.mini-art{width:min(100%,26rem);height:auto;display:block;margin:auto}
+.ratio-keys{display:flex;justify-content:space-around;font-size:.82rem}
+.visual-step p.quiet{font-size:.89rem;line-height:1.55}
+.gate-track{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;gap:.35rem;position:relative}
+.gate-track::before{content:"";position:absolute;top:48%;left:14%;right:14%;border-top:2px dashed #b48270}
+.gate-track div{position:relative;z-index:1;padding:.4rem .2rem;border-radius:.75rem;background:#fff7f1}
+.gate-track span{display:block;font-size:1.6rem;color:#7a4839;line-height:1.25}
+.gate-track b{font-size:.85rem;white-space:nowrap}
+.gate-track .gate-door{border:2px solid #66917c;background:#f0f7ed}
+.gate-door span{color:#48755c}
+.quickfacts [data-icon]::before{content:attr(data-icon);display:grid;width:1.75rem;aspect-ratio:1;place-items:center;border-radius:50%;margin-bottom:.28rem;background:#f5ded0;color:#673e34;font-weight:900}
+.holo-example{font-variant-east-asian:normal;letter-spacing:0}
+.holo-example li{padding-left:0;word-break:auto-phrase}
+.holo-example .soft-line{max-width:100%}
+@media(max-width:420px){.rule-card{padding:.6rem .55rem}.rule-card li{font-size:.86rem}}
+.honest-story .honest-amount{display:block;color:#843d32}
+@media (max-width:560px){
+.honest-story{padding-inline:.85rem}
+.honest-story p{font-size:clamp(.79rem,3.65vw,1rem);line-height:1.85}
+.honest-story p>span,.honest-story p strong span{display:block}
+.honest-story p strong{display:block}.honest-story p b{font-weight:700}
+.honest-story .honest-amount{font-size:1.1em;font-weight:850}
+}</style><link href="theme.css" rel="stylesheet"><meta content="noindex" name="robots"><link href="upwork.css" rel="stylesheet"><style>.field{display:grid;gap:4px;min-width:0;font-size:.92rem;font-weight:650}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.field input{min-width:0;width:100%;border:1px solid #ba9788;background:white;border-radius:8px;min-height:42px;padding:5px 8px;color:var(--ink);font:inherit;font-size:16px}.results{background:#f4e1d5;border-radius:11px;display:grid;gap:3px;padding:14px 16px;margin:12px 0}.results strong{color:#703531;font-size:1.18rem}
+#profit #calcform{margin:1em 0}#profit #calcform input{color:#42302d;border-color:#ba9788}
+#profit .secondary{border:1px solid #d9b8a6;border-radius:9px;background:#fffaf5;padding:8px 12px;min-height:44px;color:#874236}
+#profit #calcform .results{margin-block:14px}
+.shopee-guide .section>p{margin-block:.65rem}
+.shopee-guide .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;margin:.8em 0}
+.shopee-guide .tile{padding:8px;background:#f8e9df;border-radius:10px;min-width:0;font-size:.88rem}
+.shopee-guide .tile strong{display:block;color:#854333}.shopee-guide .icon{width:22px;height:22px;fill:none;stroke:#854333;stroke-width:1.7;display:block}
+.shopee-guide .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:1em 0}
+.shopee-guide .cards>div{background:#fffaf7;border:1px solid #ecd4c8;border-radius:10px;padding:12px}
+.shopee-guide .hint{border-left:4px solid #b87560;background:#fae9dd;border-radius:8px;padding:10px 12px}
+.shopee-guide .check label{display:flex;align-items:baseline;gap:.55em;margin:.6em 0}
+.shopee-guide .check input{accent-color:#854333}
+.shopee-guide .copy{white-space:nowrap;min-height:44px}
+.shopee-guide .foot{font-size:.88rem;color:#654d43}
+.shopee-guide .calc-example{font-weight:750}
+@media(max-width:440px){.shopee-guide .cards{grid-template-columns:1fr}}
+</style><style>
+:where(.shopee-guide,.story-card) p{line-break:strict;overflow-wrap:break-word}
+@supports(word-break:auto-phrase){.shopee-guide :where(p,li,h2,strong,small),.story-card p{word-break:auto-phrase}}
+.shopee-guide .map{background:#fff8f3;border:1px solid #ead0c2;border-radius:16px;padding:14px}
+.map figcaption,.equation figcaption{font-weight:800;color:#7b4436;font-size:1rem;margin:0 0 10px}
+.map ol{margin:0;padding:0;list-style:none;display:grid;gap:13px}
+.map li{list-style:none;position:relative;display:flex;align-items:center;gap:10px;background:#f4e1d6;border-radius:11px;padding:8px 10px;margin:0}
+.map li:not(:last-child)::after{content:"";position:absolute;bottom:-13px;left:26px;height:13px;border-left:2px solid #b5735c}
+.map svg{width:34px;height:34px;flex:none;background:#fff8f0;border-radius:9px;padding:4px;fill:none;stroke:#9b4f3e;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.map strong,.map small{display:block;line-height:1.45}.map small{font-size:.88rem;color:#65483d}
+.shopee-guide .equation{padding:15px;background:#fff5ef;border:1px solid #ead0c2;border-radius:16px}
+.equation div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.2fr);gap:4px;align-items:center;text-align:center}
+.equation span{border-radius:8px;background:white;padding:8px 2px;font-size:.72rem;font-weight:700;line-height:1.3}
+.equation b{display:block;font-size:1.06rem;margin-top:5px}.equation .answer{background:#8b4a39;color:white}.equation small{font-size:.74rem;color:#6d5149}
+.shopee-guide .realshot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;background:#f6e7dd;border-radius:15px;overflow:hidden;margin:16px 0}
+.shopee-guide .realshot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 42%}
+.shopee-guide .realshot figcaption{padding-right:13px;color:#6a4539;font-size:.9rem;font-weight:650;line-height:1.6}
+.exampleline{border-radius:13px;background:#fff4e9;padding:12px 15px;margin:1rem 0}.exampleline span,.exampleline b{display:block}.exampleline span{font-size:.86rem;color:#604841}.exampleline b{margin-top:5px;color:#824632}
+.shopee-guide .hint p{margin-top:.4em}.shopee-guide .snippet pre{font-size:.9rem;line-height:1.65}
+@media(min-width:650px){.map ol{grid-template-columns:repeat(3,minmax(0,1fr))}.map li{display:grid;align-content:start}.map li:not(:last-child)::after{left:auto;right:-14px;bottom:auto;width:13px;height:0;border-left:0;border-top:2px solid #b5735c}.shopee-guide .realshot{grid-template-columns:1fr 1.8fr}}
+</style><link rel="stylesheet" href="shopee-visual.css"><style>.rk-confirm{margin:.6rem 0 0;color:#725144;font-size:.85rem;font-weight:700}.shopee-guide .picture-flow b{white-space:normal;overflow-wrap:anywhere}</style><style>
+.rk-card,.rk-story{display:grid;gap:.65rem;padding:0!important;list-style:none!important;margin:1rem 0}.rk-card{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-story{grid-template-columns:repeat(5,minmax(0,1fr))}.rk-card li,.rk-story li{background:#fff4eb;border:1px solid #e8d4c8;border-radius:13px;min-width:0;padding:.56rem;color:#593a31}.rk-card span,.rk-story span{display:block;font-weight:800;color:#934938;font-size:.77rem}.rk-card strong,.rk-story strong{display:block;font-size:.91rem;line-height:1.45}.rk-card p,.rk-story p{margin:.36em 0 0!important;font-size:.83rem;line-height:1.55}.rk-story strong{font-size:.84rem}@media(max-width:500px){.rk-story{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-story li:last-child{grid-column:span 2}}.rk-note{padding:.65rem;background:#fff7ef;border-radius:9px}
+</style><style>
+.pxv-board{display:grid;gap:10px;margin:1.1rem 0 1.15rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.pxv-board.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pxv-board.stories-board{grid-template-columns:repeat(3,minmax(0,1fr))}.pxv-board figure{min-width:0;margin:0;position:relative;text-align:center;background:linear-gradient(155deg,#fff9f2,#f7e7dd);border:1px solid #e5cfc1;border-radius:15px;padding:8px 5px 10px;box-shadow:0 3px 5px #a5654220}.pxv-board .pxv-art{position:relative;max-width:180px;margin:auto}.pxv-art svg{display:block;width:100%;height:auto}.pxv-art span{position:absolute;left:1px;top:0;background:#8b4836;color:white;font-weight:750;border-radius:999px;padding:2px 6px;font-size:11px;line-height:1.4}.pxv-board b,.pxv-board small{display:block;line-height:1.43;word-break:normal;overflow-wrap:anywhere}.pxv-board b{font-size:clamp(.74rem,3.75vw,1.02rem);color:#57372c}.pxv-board small{font-size:.72rem;margin-top:3px;color:#695148}.pxv-board.chain figure:not(:last-child)::after{content:'›';position:absolute;z-index:1;right:-12px;top:43%;line-height:.95;background:#fff7f1;border:1px solid #e2c5b7;padding:0 2px 2px;color:#944a37;font-weight:900;border-radius:999px;font-size:1.15rem}.pxv-extra{margin:.7rem 0 1rem;border:1px solid #ebdcd0;border-radius:12px;background:#fffaf5;padding:.5rem .72rem}.pxv-extra>summary{font-size:.88rem;color:#703b30;font-weight:750;cursor:pointer;padding:.3rem 0}.pxv-extra[open]>summary{margin-bottom:.75rem}.pxv-original>.picture-flow:first-child{display:none}.pxv-photos{margin:.7rem 0 1rem}.pxv-photos .wide-photo{margin:0}.pxv-note{padding:8px 10px;font-size:.88rem;border-left:3px solid #a85c49;color:#6e4336;background:#fff7ef}.pxv-summaryline{font-size:.88rem;color:#63453a;font-weight:700;margin:.65rem 0!important}.pxv-board.quartet svg{max-width:150px;margin:auto}@media(max-width:420px){.pxv-board.stories-board{grid-template-columns:repeat(2,minmax(0,1fr))}.pxv-board.trio figure{padding-left:3px;padding-right:3px}.pxv-board.trio small{font-size:.69rem}}
+</style><style>
+.shopee-guide section.section{padding-block:20px;margin-block:9px}.shopee-guide section.section + section.section{margin-top:6px}.rk-prompt-card pre[hidden]{display:none!important}.rk-brief{margin:.75rem 0 1rem!important}
+.rk-compact{margin:.8rem 0 1rem!important;padding:0!important;list-style:none!important;display:grid;gap:6px}
+.rk-compact li{padding:.55rem .7rem;border-radius:10px;background:#fff3eb;border:1px solid #ecd7ca;line-height:1.55}
+.rk-compact strong{color:#713e32}.rk-compact li span{color:#874c3f;display:inline-block;font-weight:800;margin-right:.45em}
+.rk-prompt-card{display:grid;gap:.4rem}.rk-prompt-card p{margin:.15rem 0 .35rem!important}.rk-prompt-card .sn-head{gap:.5rem;flex-wrap:wrap}.rk-prompt-card .copy{min-height:44px}
+#prompt-manual{max-width:min(92vw,550px);width:100%;border:1px solid #e4c8b8;border-radius:16px;padding:14px;background:#fffaf4;color:#563a32}#prompt-manual textarea{display:block;width:100%;min-height:12em;max-height:50vh;margin:.5em 0;font-size:1rem}#prompt-manual::backdrop{background:#38292199}
+</style><style>
+body.rk-has-fixed-line{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.rk-has-fixed-line .sticky-line-link{white-space:normal;max-width:calc(100vw - 2rem)}
+.rk-prompt-card details{margin:.1rem 0 .15rem;text-align:left;background:#fffaf6;border:1px solid #e8cec1;border-radius:10px}
+.rk-prompt-card summary{cursor:pointer;color:#713e32;font-weight:750;min-height:44px;padding:.68rem .8rem;line-height:1.35;box-sizing:border-box}
+.rk-prompt-card details pre{margin:0 .75rem .75rem;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;max-width:100%}
+.rk-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:.85rem auto}
+.rk-jump a{font-weight:750;font-size:.9rem;text-decoration:none;color:#713e32;background:#fff6ee;border:1px solid #e3bcaa;border-radius:99px;padding:.55rem .8rem}
+@media print{body.rk-has-fixed-line{padding-bottom:0}}
+</style>
+<link rel="stylesheet" href="rakuten-layout.css">
+<link rel="stylesheet" href="freelancer.css">
+<style>.bonus-copy-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin-top:16px}.bonus-copy-card details,.bonus-route span{border:1px solid #e4c4b3;border-radius:12px;background:#fff8f3}.bonus-copy-card summary{padding:.75rem .6rem;cursor:pointer;font-weight:700;color:#663a2e;font-size:.88rem}.bonus-copy-card button{border:0;border-radius:999px;background:#934f38;color:white;padding:0 .65rem;min-height:44px;white-space:nowrap;font-weight:700;font-size:.78rem;cursor:pointer}.bonus-prompt{overflow-wrap:anywhere;white-space:pre-wrap;margin:0;padding:12px;font-size:.84rem;line-height:1.6;color:#553023;border-top:1px solid #e4c4b3}.bonus-figure{margin:14px 0}.bonus-figure figcaption{font-size:.75rem;color:#755044;text-align:center;margin-top:7px}.bonus-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem;align-items:stretch}.bonus-route span{padding:.55rem .18rem;text-align:center;display:grid;place-items:center;overflow-wrap:anywhere;font-size:.81rem;color:#663a2e;font-weight:700}.bonus-step p{margin:.7rem 0}.bonus-step code{color:#784632;font-weight:700}.freelancer-guide .ft-flow a{color:#663a2e;text-decoration:none}.bonus-route b{display:block;font-size:1.13rem;line-height:1.1;margin-bottom:.25rem}.bonus-route span{word-break:keep-all}.bonus-step p{line-break:strict}.bonus-step p+p{margin-top:1.05rem}</style><style>.bonus-process{margin:.9rem 0 1rem}.bonus-process ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;list-style:none;margin:0}.bonus-process li{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff8f3;border:1px solid #e4c4b3;border-radius:12px;padding:8px 2px 10px;line-height:1.45}.bonus-process li:not(:last-child)::after{content:"›";position:absolute;z-index:1;right:-10px;top:35%;font-weight:bold;line-height:1;color:#95533e;background:#fff8ed;border-radius:50%;width:12px}.bonus-process svg{width:85%;max-width:92px;height:auto;display:block}.bonus-process strong{display:block;font-size:clamp(10px,2.8vw,14px);color:#693b30;word-break:keep-all;overflow-wrap:anywhere}.bonus-process small{display:block;margin-top:5px;font-size:clamp(9px,2.45vw,12px);color:#654641;word-break:normal;overflow-wrap:anywhere}.bonus-step>p{line-break:strict;overflow-wrap:normal;word-break:normal;text-wrap:pretty}.bonus-prompt{line-break:strict;white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:380px){.bonus-process ol{gap:6px}.bonus-process li:not(:last-child)::after{right:-9px}}</style>
+<style id="mina-mobile-breaks">
+.mina-clause{display:inline;white-space:normal}
+.page .honest-restored .honest-story p :is(.mina-phrase,strong){display:inline;vertical-align:baseline}
+.mina-phrase{white-space:nowrap}
+.page :is(p,h2,h3,figcaption){line-break:strict}
+.mina-example{margin:14px 0 16px;border:1px solid #e6cabc;border-radius:12px;background:#fff9f3;overflow:hidden}
+.mina-example figcaption{padding:.5rem .8rem;color:#704537;text-align:left;font-size:.82rem;font-weight:700;background:#f3e2d5}
+.mina-example .example-content{padding:.62rem .8rem;color:#563629;font-size:.90rem;line-height:1.55}
+.example-content b{display:block;color:#8a4c36;margin-bottom:.18rem}
+.example-content code{font-size:inherit}
+.mina-work-note{display:grid;grid-template-columns:100px minmax(0,1fr);gap:.85rem;align-items:center;margin:1.2rem 0 .4rem;padding:.75rem;border:1px solid #ead5c9;background:#fdf6ef;border-radius:14px;text-align:left}
+.mina-work-note img{display:block;width:100px;height:100px;object-fit:cover;object-position:50% 33%;border-radius:11px;margin:0}
+.mina-work-note b{color:#884e39;font-size:.90rem}
+.mina-work-note p{font-size:.88rem;line-height:1.62;margin:.28rem 0 0}
+@media(max-width:360px){.mina-work-note{grid-template-columns:78px 1fr;gap:.6rem}.mina-work-note img{width:78px;height:88px}}
+</style>
+
+<style id="mina-review-v6">
+.page :is(p,h1,h2,h3,figcaption,li,summary,.example-content){line-break:strict;word-break:normal;overflow-wrap:normal}
+.page .mina-phrase,.page .legacy-chapters .rk-unit{display:inline-block;max-width:100%;white-space:nowrap;vertical-align:baseline}
+.page .honest-restored .honest-story p .mina-phrase{display:inline-block}
+.page .legacy-chapters .rk-unit:has(.mina-phrase){display:inline;white-space:normal}
+.page .bonus-prompt{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+.page .mina-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.85rem;align-items:center;margin:.95rem 0 1.2rem;padding:.5rem .78rem .5rem .5rem;background:#fdf6ef;border:1px solid #ead5c9;border-radius:14px;text-align:left}
+.page .mina-stage img{display:block;width:100%;max-width:none;aspect-ratio:6/7;height:auto;object-fit:cover;object-position:center 37%;border-radius:10px;margin:0}
+.page .mina-stage figcaption{font-size:clamp(.76rem,3.55vw,.91rem);color:#674334;line-height:1.65;min-width:0;margin:0}
+.page .mina-stage figcaption strong{display:block;color:#884e39;margin-bottom:.33rem;line-height:1.5}
+.page .mina-work-note{grid-template-columns: minmax(0,88px) minmax(0,1fr)}
+.page .mina-work-note img{width:100%;height:92px}
+.page .openchat h2 .keep{display:inline-block;max-width:100%}
+.page footer p{line-break:strict;}
+@media(max-width:375px){.page .mina-stage{gap:.63rem}.page .mina-work-note{grid-template-columns:70px minmax(0,1fr);gap:.56rem}.page .mina-work-note img{height:86px}}
+</style>
+<link rel="stylesheet" href="claude-diagrams.css">
+</head>
+<body class="has-line-float rk-has-fixed-line"><main class="page" id="top"><header class="hero">
+<div class="minaguide-banner">
+<img alt="" fetchpriority="high" height="720" src="mina-line-banner-scene.webp" width="1280">
+<div class="minaguide-type">
+<div class="minaguide-cap"><svg aria-hidden="true" viewbox="0 0 26 22"><path d="M13 6L3 2v14l10 4 10-4V2L13 6v14" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2"></path></svg>初心者向け・コピペで進める保存版</div>
+<p><span class="mina-phrase">ネタ出し・台本・ルール整理。<br>家事の合間にもリール作りを。</span></p>
+<span class="minaguide-stamp">みな流</span>
+<h1><span>リール作りが進む</span><span>Claude Codeの裏ワザ3つ</span></h1>
+<svg aria-hidden="true" class="minaguide-petals" fill="#878e62" viewbox="0 0 190 22"><path d="M7 12q17-8 36-6L24 13q-8-2-17-1m12 0q4 10 14 7-7-6-14-7M28 8Q29 0 40 0q-4 8-12 8M183 12q-17-8-36-6l19 7q8-2 17-1m-12 0q-4 10-14 7 7-6 14-7m-9-4q-1-8-12-8 4 8 12 8"></path><circle cx="95" cy="10" r="1.7"></circle></svg>
+</div>
+</div>
+<div class="rk-intro-lines"><p class="intro"><span class="mina-phrase">ネタを深掘りして、台本にする。</span><br><span class="mina-phrase">毎回伝えるルールは、</span><wbr><span class="mina-phrase">作業フォルダに残す。</span></p><p class="intro"><span class="mina-phrase">3つの使い分けを、</span><wbr><span class="mina-phrase">そのまま試せる</span><wbr><span class="mina-phrase">入力例つきでまとめました。</span></p></div><p class="rk-jump"><a href="#flow">3STEPを見る</a><a href="#think">プロンプトを使う</a></p>
+<a class="profile" href="https://www.instagram.com/mina_ai_fukugyo/">
+<img alt="" height="48" src="mina-avatar.png" width="48">
+<span><small>AI×SNSで在宅収入を叶える主婦</small><strong>みな</strong> <span class="handle">@mina_ai_fukugyo</span></span>
+</a>
+</header><section aria-labelledby="benefits-title" class="section benefits restored-panel" id="line-benefits">
+<p class="eyebrow book-kicker"><span class="mina-phrase">ノウハウを凝縮した</span><wbr><span class="mina-phrase">限定デジタルブック</span></p>
+<h2 id="benefits-title">『AIマネタイズの教科書』</h2>
+<p class="book-invite">公式LINEで無料プレゼント中🎁</p>
+<a aria-label="公式LINEで無料で受け取る" class="line-banner" href="https://mimatsu037.github.io/line-link/"><img alt="AIマネタイズの教科書｜公式LINEで無料で受け取る" src="line-benefits-cta.jpg"></a>
+<div class="benefit-list legacy-chapters">
+<h3>📖 教科書の中身</h3>
+<ul>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 12l8-8"></path></svg><span><span class="rk-unit">第一章:</span> <span class="mina-phrase">いま一番始めやすい</span><wbr><span class="mina-phrase">AIマネタイズ手法</span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"></path></svg><span><span class="rk-unit">第二章:</span> <span class="rk-unit"><span class="mina-phrase">ChatGPT収益化</span><wbr><span class="mina-phrase">プロンプト</span></span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"></path></svg><span><span class="rk-unit">第三章:</span> <span class="rk-unit"><span class="mina-phrase">AIマネタイズ</span><wbr><span class="mina-phrase">神テンプレート</span></span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 7a4 4 0 0 0-4 5l-5 5 2 2 5-5a4 4 0 0 0 5-4l-3 2-2-2z"></path></svg><span><span class="rk-unit">第四章:</span> <span class="mina-phrase">マネタイズのための</span><wbr><span class="mina-phrase">生成AIツール3選</span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 2 5-6m-4 0h4v4"></path></svg><span><span class="rk-unit">第五章:</span> <span class="mina-phrase">AI×SNSで収益を生む</span><wbr><span class="mina-phrase">リアル事例</span></span></li>
+</ul>
+</div><p class="book-summary"><span class="mina-phrase">希望者には</span><wbr><span class="mina-phrase">「AI収益化サポート会」も</span><wbr><span class="mina-phrase">ご案内。</span></p>
+</section><section aria-labelledby="worries-title" class="section worries restored-panel edited-worries">
+<h2 id="worries-title"><span class="rk-unit">こんなお悩み</span><wbr><span class="rk-unit">ありませんか？</span></wbr></h2>
+<ul>
+<li><span aria-hidden="true">😰</span><p><span class="mina-phrase">毎月のやりくりに</span><wbr><span class="mina-phrase">余裕がない。</span></p></li>
+<li><span aria-hidden="true">😰</span><p><span class="mina-phrase">子育て中で、</span><wbr><span class="mina-phrase">外で働く時間が取れない。</span></p></li>
+<li><span aria-hidden="true">😰</span><p><span class="mina-phrase">在宅で始めたいけど、</span><wbr><span class="mina-phrase">何からやればいいか</span><wbr><span class="mina-phrase">分からない。</span></p></li></ul>
+</section><section id="story" aria-labelledby="story-title" class="section story">
+<div class="story-card">
+<img alt="MY STORY 私もずっと、仕方ないと思っていました。" src="my-story-banner.png">
+<h2 id="story-title">私も、家事と育児で<br>一日が終わっていました</h2>
+<p><span class="rk-unit">専業主婦の頃は、</span><wbr><span class="rk-unit">自分の欲しいものを</span><wbr><span class="rk-unit">買うにも</span><wbr><span class="rk-unit">夫に遠慮して、</span><strong class="story-marker">つい我慢していました。</strong></p>
+<p><strong class="story-marker">自分でも収入を作りたくて、</strong><span class="rk-unit">物販やハンドメイド、</span><wbr><span class="rk-unit">ポスティングにも挑戦。<br></span><wbr><span class="rk-unit">それでも、</span><wbr><span class="rk-unit">時間をかけた分だけ</span><wbr><span class="rk-unit">結果が出るわけでは</span><wbr><span class="rk-unit">ありませんでした。</span></p>
+<p><span class="rk-unit">AIも最初は、</span><wbr><span class="rk-unit">子どもの夜泣きを</span><wbr><span class="rk-unit">相談するくらい。<br></span><wbr><span class="rk-unit">少しずつ使い方を覚えて、</span><strong class="story-marker">暮らしの合間にできる仕事を増やしました。</strong></p>
+<p><span class="mina-phrase">だから、初めてのことでも、</span><wbr><span class="mina-phrase">何から手をつければいいか</span><wbr><span class="mina-phrase">分かる形で届けたい。</span><wbr><br><span class="mina-phrase">今回は、Claude Codeで</span><wbr><span class="mina-phrase">リールの企画を考えて、</span><wbr><span class="mina-phrase">台本にするまでをまとめました。</span><wbr></p><p class="story-callout"><span class="mina-phrase">まずは、次のリール1本から</span><wbr><span class="mina-phrase">試してみよう。</span><wbr></p>
+</div>
+</section>
+<div class="upwork-flow shopee-guide freelancer-guide">
+<nav aria-label="目次" class="toc"><a href="#flow">3つの使い分け</a><a href="#think">ultrathink</a><a href="#goal">/goal</a><a href="#init">/init</a></nav><section id="flow" class="section"><div class="step">3つの使い分け</div><h2>ネタ出しから台本まで</h2><div class="ft-flow"><figure><svg viewbox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="40" rx="43" ry="35" fill="#f4e1d4"></ellipse><g fill="none" stroke="#87533f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 35a18 18 0 1 1 36 0c0 10-8 12-8 20H38c0-8-8-10-8-20ZM40 61h16m-13 6h10"></path></g></svg><figcaption><a href="#think"><b>ultrathink</b><br>企画を深掘り</a></figcaption></figure><figure><svg viewbox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="40" rx="43" ry="35" fill="#f4e1d4"></ellipse><g fill="none" stroke="#87533f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="48" cy="40" r="24"></circle><circle cx="48" cy="40" r="15"></circle><circle cx="48" cy="40" r="6"></circle><path d="M48 40l27-26m-13 0h13v13"></path></g></svg><figcaption><a href="#goal"><b>/goal</b><br>台本まで進める</a></figcaption></figure><figure><svg viewbox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="40" rx="43" ry="35" fill="#f4e1d4"></ellipse><g fill="none" stroke="#87533f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M26 20q13-2 22 5 9-7 22-5v43q-11 0-22 6-11-6-22-6zm22 5v44M32 31h10m-10 8h10m12-8h10m-10 8h10"></path></g></svg><figcaption><a href="#init"><b>/init</b><br>説明書を作る</a></figcaption></figure></div><p><span class="mina-phrase">使うのは、</span><wbr><span class="mina-phrase">通常のチャットではなく</span><wbr><span class="mina-phrase">PC版の <a class="underline" href="https://code.claude.com/docs/ja/overview" rel="noopener" target="_blank">Claude Code</a>。</span><br><span class="mina-phrase">このページでは、</span><wbr><span class="mina-phrase">ターミナル版を使います。</span><br>まずは作業用フォルダを開いてね。<br><span class="mina-phrase">コマンドが見つからないときは、</span><wbr><span class="mina-phrase">バージョンを確認してね。</span></p>
+</section><section id="think" class="section bonus-step"><div class="step">STEP 1</div><h2><span class="mina-phrase">💡 企画を</span><wbr><span class="mina-phrase">じっくり考えてもらう</span></h2><figure class="msa-diagram" aria-label="テーマ→ultrathink→企画10案"><div class="msa-node "><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="10" width="42" height="56" rx="6" fill="#fcf1db"/><path d="M27 24h23m-23 10h21m-21 10h13m-13 10h10"/><path d="m49 50 21-26 6 5-20 26-9 4z" fill="#efb780"/><path d="m68 27 6 4"/></g></svg><div><span class="msa-label">入れる</span><b>テーマ ＋ 届けたい人</b><span class="msa-detail">例：忙しいママに、リールのネタ</span></div></div><div class="msa-link" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3v16m-6-6 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="msa-node msa-command"><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="62" height="48" rx="8" fill="#4b352e" stroke="#694736"/><path d="M10 27h60" stroke="#9a6951"/><circle cx="17" cy="21" r="1.3" fill="#f8be9c" stroke="none"/><circle cx="22" cy="21" r="1.3" fill="#f4dbac" stroke="none"/><path d="m22 38 7 5-7 5m12 2h14" stroke="#f5d7ad"/></g></svg><div><span class="msa-label">最後の行に足す</span><b><code>ultrathink</code></b><span class="msa-detail">スラッシュなし</span></div></div><div class="msa-link" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3v16m-6-6 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="msa-node msa-result"><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="40" height="49" rx="6" fill="#f0c59a"/><rect x="23" y="11" width="43" height="53" rx="6" fill="#fcf1db"/><path d="M32 26h26m-26 9h21m-21 9h25m-25 9h17"/><path d="m69 15 2-7m-2 18 8-3"/></g></svg><div><span class="msa-label">できあがり</span><b>リールの企画 10案</b><span class="msa-detail"><span>冒頭</span><span>映すもの</span><span>見たくなる理由</span></span></div></div></figure><div class="bonus-copy-card"><details><summary>企画出しのプロンプト</summary><pre class="bonus-prompt" id="prompt1">来週のInstagramリールに使う企画会議をお願いします。
+
+発信の軸：【発信テーマ】
+届けたい相手：【どんな人か】
+反応がよかった投稿：【実際のテーマを1〜2個】
+外したい方向：【例：売り込みに見える内容】
+
+撮る価値が高い順に10案を出してください。
+1案ずつ「最初のセリフ」「画面で見せるもの」「相手が見たくなる理由」をセットにしてください。
+実績や数字は、こちらが渡していないものを足さないでください。
+
+ultrathink</pre>
+</details><button type="button" data-copy="prompt1" aria-label="企画出しのプロンプトをコピー">全文をコピー</button></div></section><section id="goal" class="section bonus-step"><div class="step">STEP 2</div><h2>🎯 案だけで終わらせない</h2><figure class="msa-diagram" aria-label="2つの素材→/goal→台本5本"><div class="msa-node "><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h25l7 8h28v30H10z" fill="#efbd86"/><path d="M18 27V15h24l7 7v8m-23 7V22h27l9 9v12" fill="#fcf1db"/><path d="M14 45h50l-4 20H17z" fill="#f5d7ad"/></g></svg><div><span class="msa-label">フォルダに置く</span><b>企画案.md</b><span class="msa-detail">＋ NGワード一覧.txt</span></div></div><div class="msa-link" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3v16m-6-6 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="msa-node msa-command"><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="62" height="48" rx="8" fill="#4b352e" stroke="#694736"/><path d="M10 27h60" stroke="#9a6951"/><circle cx="17" cy="21" r="1.3" fill="#f8be9c" stroke="none"/><circle cx="22" cy="21" r="1.3" fill="#f4dbac" stroke="none"/><path d="m22 38 7 5-7 5m12 2h14" stroke="#f5d7ad"/></g></svg><div><span class="msa-label">指示する</span><b><code>/goal</code></b><span class="msa-detail">例：冒頭・本文・締め付きで5本</span></div></div><div class="msa-link" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3v16m-6-6 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="msa-node msa-result"><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23h29l7 7h25v34H9z" fill="#e9bd8a"/><rect x="32" y="10" width="29" height="45" rx="5" fill="#fff7e0"/><path d="M39 23h15m-15 8h15m-15 8h11"/><path d="M12 43h54l-4 23H17z" fill="#f5d7ad"/></g></svg><div><span class="msa-label">できあがり</span><b>台本フォルダに5本</b><span class="msa-detail"><span>01.md</span><span>02.md</span><span>…05.md</span></span></div></div></figure><details class="msa-support"><summary>使うときの補足</summary><p><span class="mina-phrase">作業中は</span><wbr><span class="mina-phrase">Claude Code を開いたままに。</span><br><span class="mina-phrase">止めたいときは</span><wbr><span class="mina-phrase"><code>/goal clear</code>。</span></p></details><div class="bonus-copy-card"><details><summary>台本を作る入力例</summary><pre class="bonus-prompt" id="prompt2">/goal 作業フォルダの「企画案.md」から採用案を選び、来週用のリール台本を「台本」フォルダに別々のファイルで5本そろえてください。すべてに「冒頭」「本文」「締め」を入れ、「NGワード一覧.txt」にある表現が本文に残っていないか最後に照合してください。素材の2ファイルが見つからない場合は、足りないファイル名を知らせて終了してください。今あるファイルは置き換えず、成果物は確認用として保存するだけにしてください。投稿や外部送信は不要です。</pre>
+</details><button type="button" data-copy="prompt2" aria-label="台本を作る入力例をコピー">全文をコピー</button></div><figure class="rk-gen-photo ft-photo"><img alt="パソコンの前で台本を確認する、みなの作業イメージ" src="assets/mina-work-scene.webp" width="1122" height="747" loading="lazy" decoding="async"></figure></section><section id="init" class="section bonus-step"><div class="step">STEP 3</div><h2>📒 毎回の説明を減らす</h2><figure class="msa-diagram" aria-label="作業フォルダ→/init→説明書"><div class="msa-node "><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h25l7 8h28v30H10z" fill="#efbd86"/><path d="M18 27V15h24l7 7v8m-23 7V22h27l9 9v12" fill="#fcf1db"/><path d="M14 45h50l-4 20H17z" fill="#f5d7ad"/></g></svg><div><span class="msa-label">開いておく</span><b>リール用の作業フォルダ</b></div></div><div class="msa-link" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3v16m-6-6 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="msa-node msa-command"><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="62" height="48" rx="8" fill="#4b352e" stroke="#694736"/><path d="M10 27h60" stroke="#9a6951"/><circle cx="17" cy="21" r="1.3" fill="#f8be9c" stroke="none"/><circle cx="22" cy="21" r="1.3" fill="#f4dbac" stroke="none"/><path d="m22 38 7 5-7 5m12 2h14" stroke="#f5d7ad"/></g></svg><div><span class="msa-label">入力して送る</span><b><code>/init</code></b></div></div><div class="msa-link" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3v16m-6-6 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="msa-node msa-result"><svg viewBox="0 0 80 76" aria-hidden="true"><ellipse cx="40" cy="39" rx="37" ry="34" fill="#f7e6ce" stroke="none"/><g fill="none" stroke="#85513c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 23C27 15 20 15 8 19v41c13-4 22-2 32 5 10-7 20-9 32-5V19c-12-4-24-2-32 4z" fill="#fff4db"/><path d="M40 23v42m-24-35c7 0 12 2 17 4m-17 6c7 0 12 2 17 4m14-10c5-2 10-4 17-4m-17 14c5-2 10-4 17-4"/><path d="m51 53 5 5 8-9" stroke="#70815b"/></g></svg><div><span class="msa-label">できあがり</span><b><code>CLAUDE.md</code></b><span class="msa-detail"><span>届けたい人</span><span>書き方</span><span>NG表現</span></span></div></div></figure><p class="msa-note">説明書がある場合は、作り直さず追記。</p><div class="bonus-copy-card"><details><summary>説明書に追記する例</summary><pre class="bonus-prompt" id="prompt3"># このフォルダで作るもの
+Instagramリールの企画、読み上げ台本、キャプションを用意する。
+
+# 読む人のイメージ
+家事や育児の合間に、AIを使った在宅ワークを始めたいママ。
+初めて画面を開く人でも操作できる言葉を選ぶ。
+
+# 台本を書くとき
+冒頭では、何ができるようになるかをひと言で伝える。
+声に出しやすい短い文にする。数字や実績は、確認できる情報だけを使う。
+
+# 作業の範囲
+作成したファイルは確認用にとどめ、投稿も外部送信もしない。
+すでにあるファイルの変更や削除は、確認を取ってから行う。</pre>
+</details><button type="button" data-copy="prompt3" aria-label="説明書に追記する例をコピー">全文をコピー</button></div></section><section class="section ft-bridge" id="start"><div class="step">最初に試す順番</div><h2>私なら、<wbr><span class="mina-phrase">この順番で使います🌷</span></h2><div class="bonus-route"><span>説明書を作る</span><span>企画を考える</span><span>台本にする</span></div><p class="text-gray-700 leading-relaxed mb-4"><span class="mina-phrase">この3つを使うようになって、</span><wbr><span class="mina-phrase">同じ説明をし直すより、</span><wbr><span class="mina-phrase">冒頭のひと言を考える方に</span><wbr><span class="mina-phrase">時間を使えるようになりました。</span></p>
+<p class="text-gray-700 leading-relaxed"><span class="mina-phrase">まずは、次のリール1本で</span><wbr><span class="mina-phrase">いちばん時間がかかってる</span><wbr><span class="mina-phrase">ところから試してみてね☺️</span></p>
+<p class="mt-4 text-xs text-gray-600">詳しくは <a class="underline" href="https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning" target="_blank" rel="noopener">ultrathinkの使い方</a> と <a class="underline" href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener"><span class="mina-phrase">Claude Code公式の</span><wbr><span class="mina-phrase">コマンド一覧</span></a>。</p>
+<aside class="mina-work-note" aria-label="みなの使い方"><img src="mina-avatar.png" alt="みな本人" width="100" height="100" loading="lazy"><div><b>みなの使い方</b><p><span class="mina-phrase">私はまず、</span><wbr><span class="mina-phrase">「誰に届けたいか」を</span><wbr><span class="mina-phrase">決めます。</span><br><span class="mina-phrase">そこから</span><wbr><span class="mina-phrase">企画を考えてもらうと、</span><wbr><span class="mina-phrase">台本まで進めやすいです。</span></p></div></aside></section></div><section aria-labelledby="honest-title" class="section honest-restored">
+<h2 id="honest-title">⚠️ 正直にお伝えします。</h2>
+
+
+
+
+
+
+<div class="restored-box honest-story">
+<h3>💔 実は私も、大失敗だらけでした</h3>
+<p><span class="mina-phrase">私自身、過去に自己流で</span><wbr><span class="mina-phrase">副業に手を出し、なんと</span><wbr><span class="mina-phrase"><strong class="honest-amount">150万円ものお金を失う</strong></span><wbr><span class="mina-phrase">という痛い経験をしています。</span></p>
+<p><span class="mina-phrase">「私には才能がないんだ…」と</span><wbr><span class="mina-phrase">お布団の中で一人泣いた夜は</span><wbr><span class="mina-phrase">数え切れません。</span></p>
+<p><span class="mina-phrase">そこから必死に試行錯誤し、</span><wbr><span class="mina-phrase">ようやく見つけたのが</span><wbr><span class="mina-phrase"><strong>「AIを賢く活用し、</strong></span><wbr><span class="mina-phrase"><strong>手堅くお家で収入を</strong></span><wbr><span class="mina-phrase"><strong>作るための</strong></span><wbr><span class="mina-phrase"><strong>『実践ノウハウと</strong></span><wbr><span class="mina-phrase"><strong>神テンプレート』」</strong>でした。</span></p>
+<p><span class="mina-phrase">私と今のあなたの違いは、</span><wbr><span class="mina-phrase">才能ではありません。</span><br><span class="mina-phrase"><strong>「型を知っているかどうか、</strong></span><wbr><span class="mina-phrase"><strong>失敗を避けるコツを</strong></span><wbr><span class="mina-phrase"><strong>知っているかどうか」</strong></span><wbr><span class="mina-phrase">という部分が</span><wbr><span class="mina-phrase">大きいと感じています。</span></p>
+</div></section><section aria-labelledby="final-benefits-title" class="section benefits restored-panel final-offer">
+<h2 id="final-benefits-title">『AIマネタイズの教科書』</h2>
+<p class="book-invite">公式LINEで無料プレゼント中🎁</p>
+<a aria-label="公式LINEで無料で受け取る" class="line-banner" href="https://mimatsu037.github.io/line-link/"><img alt="AIマネタイズの教科書｜公式LINEで無料で受け取る" src="line-benefits-cta.jpg"></a>
+<div class="benefit-list legacy-chapters">
+<h3><span class="mina-phrase">📖 教科書の中身を</span><wbr><span class="mina-phrase">少しだけご紹介！</span></h3>
+<ul>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 12l8-8"></path></svg><span><span class="rk-unit">第一章:</span> <span class="mina-phrase">いま一番始めやすい</span><wbr><span class="mina-phrase">AIマネタイズ手法</span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"></path></svg><span><span class="rk-unit">第二章:</span> <span class="rk-unit"><span class="mina-phrase">ChatGPT収益化</span><wbr><span class="mina-phrase">プロンプト</span></span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"></path></svg><span><span class="rk-unit">第三章:</span> <span class="rk-unit"><span class="mina-phrase">AIマネタイズ</span><wbr><span class="mina-phrase">神テンプレート</span></span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 7a4 4 0 0 0-4 5l-5 5 2 2 5-5a4 4 0 0 0 5-4l-3 2-2-2z"></path></svg><span><span class="rk-unit">第四章:</span> <span class="mina-phrase">マネタイズのための</span><wbr><span class="mina-phrase">生成AIツール3選</span></span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 2 5-6m-4 0h4v4"></path></svg><span><span class="rk-unit">第五章:</span> <span class="mina-phrase">AI×SNSで収益を生む</span><wbr><span class="mina-phrase">リアル事例</span></span></li>
+</ul>
+</div>
+<p class="book-summary"><span class="mina-phrase">150万円の損失から</span><wbr><span class="mina-phrase">ようやく掴み取った、</span><wbr><span class="mina-phrase">「寝かしつけ後の30分が</span><wbr><span class="mina-phrase">&quot;収入を生む時間&quot;に変わる</span><wbr><span class="mina-phrase">実践マニュアル」を</span><wbr><span class="mina-phrase">一冊に詰め込みました。</span></p>
+<aside class="after">
+<span class="eyebrow book-support-tag">特別企画</span>
+<h3><span class="mina-phrase">希望者限定</span><wbr><span class="mina-phrase">『AI収益化サポート会』の実施</span></h3>
+<p><span class="mina-phrase">LINE読者様限定で、</span><wbr><span class="mina-phrase">お家で安全に進められる</span><wbr><span class="mina-phrase">特別なサポート会を</span><wbr><span class="mina-phrase">ご案内しています🌱</span></p>
+</aside>
+
+</section><section aria-labelledby="openchat-title" class="section openchat" id="openchat">
+<p class="eyebrow"><span class="mina-phrase">Instagramだけでは</span><wbr><span class="mina-phrase">伝えきれない</span></p>
+<h2 id="openchat-title"><span class="keep">AI×SNSの話を、</span><span class="keep">もっと詳しく</span></h2>
+<p class="openchat-name"><span class="keep">無料オープンチャット</span><span class="title-line keep">「みな AI×SNS活用術」</span></p>
+<p class="next-work"><span class="mina-phrase">日々の気付きや</span><wbr><span class="mina-phrase">インスタでは伝えきれない</span><wbr><span class="mina-phrase">話をシェア！</span></p>
+<div class="benefit-list">
+<h3>オプチャで発信すること</h3>
+<ul>
+<li><span class="keep">AIの使い方・SNSの活用法</span></li>
+<li><span class="keep">おうちワークのはじめ方</span></li>
+<li><span class="keep">実際に試したこと・失敗談</span></li>
+</ul>
+</div>
+<a aria-label="無料オープンチャット みな AI×SNS活用術に参加する" class="line-banner" href="https://line.me/ti/g2/-iZ9LBnhq6PqtsV0tf52ID7_K5QNRmfn5Hqesg?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default">
+<img alt="" decoding="async" height="765" loading="lazy" src="openchat-mina-portrait-floral.webp" width="1360">
+</a>
+<p class="note"><span class="mina-phrase">画像をタップすると</span><wbr><span class="mina-phrase">オープンチャットが開きます。</span></p>
+</section><footer><p><span class="mina-phrase">Anthropicの公式資料では</span><wbr><span class="mina-phrase">ありません。</span><br><span class="mina-phrase">収益を保証するものでは</span><wbr><span class="mina-phrase">ありません。</span></p>
+<a href="https://www.instagram.com/mina_ai_fukugyo/">Instagram @mina_ai_fukugyo</a>
+<p>みな｜AI×SNSで在宅収入を叶える主婦</p>
+<p>© 2026 みな. All Rights Reserved.</p>
+</footer>
+</main><a class="sticky-line-link" href="https://mimatsu037.github.io/line-link/">公式LINEで5大特典を受け取る</a><div class="sr-only" id="copy-status" role="status"></div>
+<p id="status" role="status" style="position:absolute;left:-9999px"></p><dialog id="prompt-manual" aria-labelledby="prompt-manual-title"><strong id="prompt-manual-title">指示文を手動でコピー</strong><textarea aria-label="指示文" readonly></textarea><form method="dialog"><button type="submit">閉じる</button></form></dialog><script>
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async()=>{
+  const status=document.querySelector('#copy-status'), target=document.getElementById(b.dataset.copy);
+  try{await navigator.clipboard.writeText(target.textContent);b.textContent='コピーしました';status.textContent='指示文をコピーしました。';setTimeout(()=>b.textContent='全文をコピー',2200);}
+  catch{const d=document.querySelector('#prompt-manual'),t=d.querySelector('textarea');t.value=target.textContent;d.showModal();t.focus();t.select();status.textContent='指示文を選択しました。メニューからコピーできます。';}
+});
+</script></body></html>

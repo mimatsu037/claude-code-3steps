@@ -1,0 +1,16 @@
+.page .msa-diagram{margin:1rem 0 1.15rem;padding:12px;border:1px solid #dcc4ad;border-radius:18px;background:linear-gradient(150deg,#fff9ee,#f6e7d4);display:block;max-width:none;min-width:0}
+.msa-diagram .msa-node{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:10px;padding:10px;border:1px solid #dfc8b6;border-radius:13px;background:#fffcf5;color:#594036;min-width:0;box-sizing:border-box}
+.msa-node>svg{width:70px;height:66px;display:block}
+.msa-diagram .msa-node>div{min-width:0}
+.msa-node .msa-label{display:block;margin-bottom:2px;color:#854734;font-size:.76rem;font-weight:800;letter-spacing:.055em}
+.msa-diagram .msa-node b{font-family:inherit;font-size:1.08rem;line-height:1.4;display:block;color:#542e23;word-break:normal;line-break:strict}
+.msa-diagram .msa-node b code{font-family:ui-monospace,SFMono-Regular,monospace;background:none;border:0;font-weight:800;padding:0;font-size:1.13rem;white-space:nowrap}
+.msa-node .msa-detail{display:flex;flex-wrap:wrap;gap:4px 5px;font-size:.85rem;margin-top:3px;color:#684f44;line-height:1.4}
+.msa-diagram .msa-command{background:#f4dfcd;border-color:#d7ac94}
+.msa-diagram .msa-result{background:#fbf2d9;border-color:#dbbc91}
+.msa-result .msa-detail>span{padding:2px 5px;background:#fff9e9;border-radius:4px;white-space:nowrap}
+.msa-link{height:23px;display:grid;place-items:center;color:#9b583c}
+.msa-link svg{width:23px;height:23px}
+.page .msa-note,.page .msa-support{margin:.45rem 0 .85rem;color:#735244;font-size:.9rem}
+.page .msa-support summary{cursor:pointer;font-weight:700}
+@media(max-width:410px){.page .msa-diagram{padding:9px}.msa-diagram .msa-node{grid-template-columns:57px minmax(0,1fr);gap:8px;padding:8px}.msa-node>svg{width:57px;height:58px}.msa-diagram .msa-node b{font-size:1rem}.msa-node .msa-detail{font-size:.81rem}}
